@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "markitup"
+version = "0.1.0"
+description = "Convert Markdown to HTML, PDF, DOCX, PPTX, XLSX, and Images. The reverse of microsoft/markitdown."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    { name = "WorkBuddy" },
+]
+keywords = ["markdown", "html", "pdf", "docx", "pptx", "xlsx", "conversion", "document"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+
+[project.optional-dependencies]
+all = [
+    "mistune>=3.0.0",
+    "playwright>=1.40.0",
+    "python-docx>=1.0.0",
+    "python-pptx>=0.6.21",
+    "openpyxl>=3.0.0",
+    "Pillow>=10.0.0",
+]
+html = ["mistune>=3.0.0"]
+pdf = ["mistune>=3.0.0", "playwright>=1.40.0"]
+docx = ["mistune>=3.0.0", "python-docx>=1.0.0"]
+pptx = ["mistune>=3.0.0", "python-pptx>=0.6.21"]
+xlsx = ["mistune>=3.0.0", "openpyxl>=3.0.0"]
+image = ["mistune>=3.0.0", "Pillow>=10.0.0"]
+
+[project.urls]
+Documentation = "https://github.com/markitup/markitup#readme"
+Issues = "https://github.com/markitup/markitup/issues"
+Source = "https://github.com/markitup/markitup"
+
+[project.scripts]
+markitup = "markitup.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short"
+
+[tool.coverage.run]
+source = ["markitup"]
+branch = true
+omit = [
+    "**/__about__.py",
+    "**/__main__.py",
+]
+
+[tool.coverage.paths]
+source = ["src", "*/markitup/src/markitup"]
+tests = ["tests", "*/markitup/tests"]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "if TYPE_CHECKING:",
+]

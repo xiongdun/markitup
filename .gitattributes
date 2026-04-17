@@ -1,0 +1,31 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Python
+*.py text eol=lf
+
+# Documents
+*.md text eol=lf
+*.txt text eol=lf
+*.rst text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.toml text eol=lf
+*.json text eol=lf
+
+# Treat PDF files as binary to prevent line ending conversion
+*.pdf binary
+
+# Treat binary formats as binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+
+# Dev files
+.dockerignore text eol=lf
+.gitattributes text eol=lf
