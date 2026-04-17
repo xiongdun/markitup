@@ -23,19 +23,19 @@ classifiers = [
 
 [project.optional-dependencies]
 all = [
-    "mistune>=3.0.0",
+    "mistune>=3.2.0",
     "playwright>=1.40.0",
     "python-docx>=1.0.0",
     "python-pptx>=0.6.21",
     "openpyxl>=3.0.0",
     "Pillow>=10.0.0",
 ]
-html = ["mistune>=3.0.0"]
-pdf = ["mistune>=3.0.0", "playwright>=1.40.0"]
-docx = ["mistune>=3.0.0", "python-docx>=1.0.0"]
-pptx = ["mistune>=3.0.0", "python-pptx>=0.6.21"]
-xlsx = ["mistune>=3.0.0", "openpyxl>=3.0.0"]
-image = ["mistune>=3.0.0", "Pillow>=10.0.0"]
+html = ["mistune>=3.2.0"]
+pdf = ["mistune>=3.2.0", "playwright>=1.40.0"]
+docx = ["mistune>=3.2.0", "python-docx>=1.0.0"]
+pptx = ["mistune>=3.2.0", "python-pptx>=0.6.21"]
+xlsx = ["mistune>=3.2.0", "openpyxl>=3.0.0"]
+image = ["mistune>=3.2.0", "Pillow>=10.0.0"]
 
 [project.urls]
 Documentation = "https://github.com/markitup/markitup#readme"
